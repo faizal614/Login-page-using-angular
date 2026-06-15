@@ -1,0 +1,56 @@
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+
+# =========================
+# STAGE 1: BUILD
+# =========================
+- stage: Build
+  displayName: Build Angular Application
+  jobs:
+  - job: BuildJob
+    displayName: Angular Build
+    steps:
+    - task: NodeTool@0
+      inputs:
+        versionSpec: '20.x'
+      displayName: Install Node.js
+
+    - script: |
+        npm install
+      displayName: Install dependencies
+
+    - script: |
+        npm install -g @angular/cli
+      displayName: Install Angular CLI
+
+    - script: |
+        ng build
+      displayName: Build Angular App
+
+# =========================
+# STAGE 2: TEST
+# =========================
+- stage: Test
+  displayName: Password Authentication Tests
+  dependsOn: Build
+  jobs:
+  - job: AuthTests
+    displayName: Run AuthService Tests
+    steps:
+    - task: NodeTool@0
+      inputs:
+        versionSpec: '20.x'
+      displayName: Install Node.js
+
+    - script: |
+        npm install
+      displayName: Install dependencies
+
+    - script: |
+        npx vitest run
+      displayName: Run password authentication tests

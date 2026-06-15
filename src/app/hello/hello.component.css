@@ -1,0 +1,37 @@
+.hello-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f4f6f8;
+}
+
+.hello-card {
+  background: white;
+  padding: 40px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.hello-card h1 {
+  margin-bottom: 10px;
+}
+
+.hello-card p {
+  margin-bottom: 20px;
+  color: #555;
+}
+
+.hello-card button {
+  padding: 10px 25px;
+  background-color: #e53e3e;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.hello-card button:hover {
+  background-color: #c53030;
+}
